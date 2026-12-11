@@ -52,7 +52,18 @@ export const TopCollegesShowcase: React.FC<TopCollegesShowcaseProps> = ({ onOpen
       src: '/images/colleges/logos/logo-techno.webp',
       alt: 'TECHO  Lucknow',
       maxWidth: '150px'
-    }
+    },
+    { id: 'lloyd', name: 'Lloyd Business School', src: '/images/colleges/logos/lbs-logo-header.webp', alt: 'Lloyd Business School', maxWidth: '155px' },
+    { id: 'gl-bajaj', name: 'GL Bajaj Institute of Technology and Management', src: '/images/colleges/logos/gl-bajaj-logo.webp', alt: 'GL Bajaj', maxWidth: '155px' },
+    { id: 'ims-noida', name: 'Institute of Management Studies', src: '/images/colleges/logos/ims-noida-logo-480.png', alt: 'IMS Noida', maxWidth: '155px' },
+    { id: 'niu', name: 'Noida International University', src: '/images/colleges/logos/niu-logo.svg', alt: 'Noida International University', maxWidth: '155px' },
+    { id: 'gniot', name: 'GNIOT Group of Institutions', src: '/images/colleges/logos/gniot-logo-new-2026.webp', alt: 'GNIOT', maxWidth: '155px' },
+    { id: 'abs', name: 'Asian Business School', src: '/images/colleges/logos/abslogo-new.png', alt: 'Asian Business School', maxWidth: '155px' },
+    { id: 'fiib', name: 'Fortune Institute of International Business', src: '/images/colleges/logos/fiib-logo.png', alt: 'FIIB', maxWidth: '155px' },
+    { id: 'ndim', name: 'NDIM - New Delhi Institute of Management', src: '/images/colleges/logos/LOGO-NDIM.webp', alt: 'NDIM Delhi', maxWidth: '155px' },
+    { id: 'fostiima', name: 'FOSTIIMA Business School', src: '/images/colleges/logos/fostiima.png', alt: 'FOSTIIMA', maxWidth: '40px', showLabel: true },
+    { id: 'ibmr', name: 'IBMR Business School', src: '/images/colleges/logos/ibmr-logo.webp', alt: 'IBMR Business School', maxWidth: '155px' },
+    { id: 'ibs-gurgaon', name: 'IBS Gurgaon', src: '/images/colleges/logos/ibs_logo.png', alt: 'IBS Gurgaon', maxWidth: '155px' }
   ];
 
   return (
@@ -132,20 +143,62 @@ export const TopCollegesShowcase: React.FC<TopCollegesShowcaseProps> = ({ onOpen
               className="college-logo-card"
               title={college.name}
             >
-              <img
-                src={college.src}
-                alt={college.alt}
-                style={{
-                  maxHeight: '48px',
-                  maxWidth: college.maxWidth || '140px',
-                  width: 'auto',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  display: 'block',
-                  ...(college.mixBlend ? { mixBlendMode: 'multiply' } : {})
-                }}
-                loading="lazy"
-              />
+              {college.src ? (
+                college.showLabel ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', maxWidth: '100%' }}>
+                    <img
+                      src={college.src}
+                      alt={college.alt}
+                      style={{
+                        width: '36px',
+                        height: '36px',
+                        objectFit: 'contain',
+                        flexShrink: 0,
+                        display: 'block'
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontSize: '0.85rem',
+                        fontWeight: 700,
+                        color: '#0A3871',
+                        lineHeight: 1.2,
+                        textAlign: 'left'
+                      }}
+                    >
+                      {college.alt}
+                    </span>
+                  </div>
+                ) : (
+                  <img
+                    src={college.src}
+                    alt={college.alt}
+                    style={{
+                      minHeight: '36px',
+                      maxHeight: '52px',
+                      maxWidth: college.maxWidth || '150px',
+                      width: 'auto',
+                      height: 'auto',
+                      objectFit: 'contain',
+                      display: 'block',
+                      ...(college.mixBlend ? { mixBlendMode: 'multiply' } : {})
+                    }}
+                  />
+                )
+              ) : (
+                <span
+                  style={{
+                    fontSize: '0.9rem',
+                    fontWeight: 700,
+                    color: '#0A3871',
+                    textAlign: 'center',
+                    lineHeight: 1.25,
+                    padding: '0 8px'
+                  }}
+                >
+                  {college.name}
+                </span>
+              )}
             </div>
           ))}
         </div>

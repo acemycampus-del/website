@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
-import { CoreServices } from '@/components/CoreServices';
+import { CoreServices, CollegeDecisionCta } from '@/components/CoreServices';
+import { StudentJourney } from '@/components/StudentJourney';
 import { TrustStats } from '@/components/TrustStats';
 import { TopCollegesShowcase } from '@/components/TopCollegesShowcase';
 import { HomeTestimonials } from '@/components/HomeTestimonials';
@@ -75,15 +76,21 @@ export default function Home() {
         onOpenInstitutionModal={() => setInstitutionModalOpen(true)}
       />
 
-      {/* 6. Testimonials on Home Page (Requested in Page 2 of PDF) */}
+      {/* 6. THE STUDENT JOURNEY: 8 Steps */}
+      <StudentJourney onOpenCounselling={handleOpenCounselling} />
+
+      {/* Not sure which college is right for you? CTA */}
+      <CollegeDecisionCta onOpenCounselling={handleOpenCounselling} />
+
+      {/* 7. Testimonials on Home Page (Requested in Page 2 of PDF) */}
       <HomeTestimonials
         onOpenCounselling={() => handleOpenCounselling('Student Testimonials')}
       />
 
-      {/* 7. Frequently Asked Questions (Official 8 FAQs from PDF) */}
+      {/* 8. Frequently Asked Questions (Official 8 FAQs from PDF) */}
       <FaqSection />
 
-      {/* 8. High-Impact CTA Banner */}
+      {/* 9. High-Impact CTA Banner */}
       <FinalCta onOpenCounselling={() => handleOpenCounselling()} />
 
 

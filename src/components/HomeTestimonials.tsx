@@ -109,7 +109,7 @@ export const HomeTestimonials: React.FC<HomeTestimonialsProps> = ({ onOpenCounse
           </h2>
 
           <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: '1.65', margin: 0 }}>
-            Discover how verified students across B.Tech, MBA, BBA, BCA, Law, and PGDM made informed admissions with Ace My Campus.
+            Discover how verified students across MBA, PGDM, BBA, B.com, B.Tech/BE, M.Tech, BCA, MCA, BA LLB/ BBA LLB/LLM made informed admissions with Ace My Campus.
           </p>
         </div>
 

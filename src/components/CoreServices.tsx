@@ -116,7 +116,7 @@ export const CoreServices: React.FC<CoreServicesProps> = ({
             WHAT WE <span style={{ color: '#FF6F1E' }}>DO</span>
           </h2>
           <p className="section-subtitle center-block" style={{ maxWidth: '680px', marginBottom: 0 }}>
-            Clear, cluster-free guidance tailored to help you navigate college admissions, career paths, and placements with absolute confidence.
+            Clear, clutter-free guidance tailored to help you navigate college admissions, career paths, and placements with absolute confidence.
           </p>
         </div>
 
@@ -250,9 +250,17 @@ export const CoreServices: React.FC<CoreServicesProps> = ({
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+};
 
+export const CollegeDecisionCta: React.FC<{ onOpenCounselling: (topic?: string) => void }> = ({ onOpenCounselling }) => {
+  return (
+    <section style={{ padding: '40px 20px', background: '#FFFFFF' }}>
+      <div className="container" style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Guaranteed Guidance Callout Banner */}
-        <div 
+        <div
           style={{
             background: 'linear-gradient(135deg, #041630 0%, #0A3871 60%, #082852 100%)',
             borderRadius: '20px',

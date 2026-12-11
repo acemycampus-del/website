@@ -1,156 +1,187 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  Search, Brain, BookOpen, GitCompare, Target, CheckCircle, Send, TrendingUp,
-  ArrowRight, User, ShieldCheck, Sparkles
-} from 'lucide-react';
-import { STUDENT_JOURNEY, JourneyStep } from '@/lib/mock-data';
-
-const journeyIcons: Record<string, React.ReactNode> = {
-  Search: <Search size={20} />,
-  Brain: <Brain size={20} />,
-  BookOpen: <BookOpen size={20} />,
-  GitCompare: <GitCompare size={20} />,
-  Target: <Target size={20} />,
-  CheckCircle: <CheckCircle size={20} />,
-  Send: <Send size={20} />,
-  TrendingUp: <TrendingUp size={20} />,
-};
+import React from 'react';
 
 interface StudentJourneyProps {
   onOpenCounselling: (stepName?: string) => void;
 }
 
-export const StudentJourney: React.FC<StudentJourneyProps> = ({ onOpenCounselling }) => {
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const activeStep: JourneyStep = STUDENT_JOURNEY[activeStepIndex];
+const STEPS = [
+  {
+    num: '01',
+    title: 'Discover',
+    desc: 'What careers, fields and opportunities are possible?',
+  },
+  {
+    num: '02',
+    title: 'Understand',
+    desc: 'What strengths, interests, skills and aspirations matter?',
+  },
+  {
+    num: '03',
+    title: 'Explore',
+    desc: 'Which courses and pathways lead toward the goal?',
+  },
+  {
+    num: '04',
+    title: 'Compare',
+    desc: 'Which institutions fit academics, budget and location?',
+  },
+  {
+    num: '05',
+    title: 'Match',
+    desc: "Which options align with the student's profile?",
+  },
+  {
+    num: '06',
+    title: 'Choose',
+    desc: 'What is the right informed choice for this student?',
+  },
+  {
+    num: '07',
+    title: 'Ace',
+    desc: 'How can the student apply, enrol and transition?',
+  },
+  {
+    num: '08',
+    title: 'Grow',
+    desc: "How do we keep supporting the student's journey?",
+  },
+];
 
+export const StudentJourney: React.FC<StudentJourneyProps> = ({ onOpenCounselling }) => {
   return (
-    <section className="py-section journey-section" id="journey">
-      <div className="container">
-        <div className="text-center">
-          <span className="section-tag">The Ace My Campus Student Journey</span>
-          <h2 className="section-title">Eight Steps, First Question to Lifelong Support</h2>
-          <p className="section-subtitle center-block">
-            A clear, transparent, and structured 8-step roadmap from self-discovery and college matching to enrolment and long-term career growth.
+    <section
+      id="journey"
+      style={{
+        background: 'linear-gradient(135deg, #072752 0%, #0A3871 100%)',
+        padding: '72px 20px',
+        color: '#FFFFFF',
+      }}
+    >
+      <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: '44px' }}>
+          <div
+            style={{
+              display: 'inline-block',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: '#FF8C4B',
+              background: 'rgba(255, 111, 30, 0.14)',
+              border: '1px solid rgba(255, 111, 30, 0.3)',
+              padding: '6px 14px',
+              borderRadius: '9999px',
+              marginBottom: '14px',
+            }}
+          >
+            THE STUDENT JOURNEY
+          </div>
+          <h2
+            style={{
+              fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              margin: '0 0 14px 0',
+              fontFamily: 'var(--font-outfit), sans-serif',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.2,
+            }}
+          >
+            Eight steps from first question to{' '}
+            <span style={{ color: '#FF6F1E' }}>lifelong support.</span>
+          </h2>
+          <p
+            style={{
+              color: '#94A3B8',
+              fontSize: '0.98rem',
+              maxWidth: '620px',
+              margin: '0 auto',
+              lineHeight: 1.6,
+            }}
+          >
+            From career discovery to admission and beyond, here is how we guide students and
+            parents at every stage.
           </p>
         </div>
 
-        {/* 8-Step Interactive Timeline Bar */}
-        <div className="journey-timeline-nav">
-          {STUDENT_JOURNEY.map((item, index) => {
-            const isActive = index === activeStepIndex;
-            return (
+        {/* 4x2 Grid */}
+        <div className="journey-grid-8">
+          {STEPS.map((step) => (
+            <div
+              key={step.num}
+              className="journey-step-card-dark"
+              onClick={() => onOpenCounselling(step.title)}
+            >
               <div
-                key={item.step}
                 style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: '8px',
-                  minWidth: '100px',
-                  cursor: 'pointer'
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  color: '#FF8C4B',
+                  marginBottom: '10px',
+                  fontFamily: 'var(--font-outfit), sans-serif',
                 }}
-                onClick={() => setActiveStepIndex(index)}
               >
-                <button
-                  type="button"
-                  className={`journey-step-btn ${isActive ? 'active' : ''}`}
-                  aria-label={`Step ${item.step}: ${item.title}`}
-                >
-                  {item.step}
-                </button>
-                <span
-                  style={{
-                    fontSize: '0.85rem',
-                    fontWeight: isActive ? '700' : '500',
-                    color: isActive ? 'var(--orange-primary)' : 'var(--navy-primary)',
-                    textAlign: 'center',
-                    transition: 'color 200ms ease'
-                  }}
-                >
-                  {item.title}
-                </span>
+                {step.num}
               </div>
-            );
-          })}
-        </div>
-
-        {/* Detailed Active Step Presentation Card */}
-        <div className="journey-detail-card">
-          <div>
-            <div className="journey-step-badge">
-              {journeyIcons[activeStep.icon] || <Sparkles size={16} />}
-              <span>Step {activeStep.step} of 8</span>
-            </div>
-
-            <h3 className="journey-step-title">{activeStep.title}</h3>
-            <p className="journey-step-tagline">{activeStep.tagline}</p>
-            <p className="journey-step-text">{activeStep.description}</p>
-
-            <div className="journey-callout-box">
-              <div className="journey-callout-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <User size={16} color="var(--navy-primary)" />
-                <span>What you do at this stage:</span>
-              </div>
-              <p className="journey-callout-desc">{activeStep.studentAction}</p>
-            </div>
-
-            <div className="journey-callout-box" style={{ borderLeftColor: 'var(--orange-primary)', background: 'var(--orange-light)' }}>
-              <div className="journey-callout-title" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--orange-primary)' }}>
-                <ShieldCheck size={16} />
-                <span>How Ace My Campus guides you:</span>
-              </div>
-              <p className="journey-callout-desc">{activeStep.aceGuidance}</p>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: 'var(--bg-subtle)', borderRadius: 'var(--radius-lg)', padding: '32px' }}>
-            <div>
-              <span style={{ fontSize: '0.8rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)' }}>
-                Guiding Principles
-              </span>
-              <h4 style={{ fontSize: '1.3rem', color: 'var(--navy-primary)', marginTop: '8px', marginBottom: '14px' }}>
-                Guidance, Not Pressure. Career Before College.
-              </h4>
-              <p style={{ fontSize: '0.925rem', color: 'var(--text-body)', lineHeight: '1.6' }}>
-                We believe higher education decisions shape the next 40 years of a student&apos;s life. Every stage of the ACE Journey is built around honesty, data, and continuous mentorship.
+              <h3
+                style={{
+                  fontSize: '1.08rem',
+                  fontWeight: 700,
+                  color: '#FFFFFF',
+                  margin: '0 0 8px 0',
+                  fontFamily: 'var(--font-outfit), sans-serif',
+                }}
+              >
+                {step.title}
+              </h3>
+              <p
+                style={{
+                  fontSize: '0.86rem',
+                  color: '#94A3B8',
+                  margin: 0,
+                  lineHeight: 1.5,
+                }}
+              >
+                {step.desc}
               </p>
             </div>
-
-            <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <button
-                onClick={() => onOpenCounselling(`Step ${activeStep.step}: ${activeStep.title}`)}
-                className="btn btn-primary"
-                style={{ width: '100%' }}
-              >
-                <span>Start Step {activeStep.step} With an Expert</span>
-                <ArrowRight size={16} />
-              </button>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px' }}>
-                <button
-                  type="button"
-                  onClick={() => setActiveStepIndex((prev) => (prev > 0 ? prev - 1 : STUDENT_JOURNEY.length - 1))}
-                  className="btn btn-outline"
-                  style={{ flex: 1, padding: '10px 14px', fontSize: '0.85rem' }}
-                >
-                  ← Previous Step
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveStepIndex((prev) => (prev < STUDENT_JOURNEY.length - 1 ? prev + 1 : 0))}
-                  className="btn btn-primary"
-                  style={{ flex: 1, padding: '10px 14px', fontSize: '0.85rem' }}
-                >
-                  Next Step →
-                </button>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .journey-grid-8 {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 18px;
+        }
+        .journey-step-card-dark {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 14px;
+          padding: 24px 22px;
+          cursor: pointer;
+          transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+        .journey-step-card-dark:hover {
+          transform: translateY(-3px);
+          border-color: rgba(255, 111, 30, 0.6);
+          background: rgba(255, 255, 255, 0.09);
+        }
+        @media (max-width: 1024px) {
+          .journey-grid-8 {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+        @media (max-width: 600px) {
+          .journey-grid-8 {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 };

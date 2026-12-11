@@ -114,12 +114,11 @@ export const Footer: React.FC<FooterProps> = ({
           <div>
             <h4 className="footer-col-title">Academic Courses</h4>
             <ul className="footer-links">
-              <li><Link href="/courses">MBA &amp; PGDM Programs</Link></li>
-              <li><Link href="/courses">BBA &amp; B.Com Studies</Link></li>
-              <li><Link href="/courses">B.Tech &amp; M.Tech (CSE, AI, ECE)</Link></li>
-              <li><Link href="/courses">BCA &amp; MCA (Computer Apps)</Link></li>
-              <li><Link href="/exams">All India Entrance Exams</Link></li>
-              <li><Link href="/colleges">Top Colleges Directory</Link></li>
+              <li><Link href="/courses">MBA &amp; PGDM</Link></li>
+              <li><Link href="/courses">BBA &amp; B.com</Link></li>
+              <li><Link href="/courses">B.Tech/BE &amp; M.Tech</Link></li>
+              <li><Link href="/courses">BCA &amp; MCA</Link></li>
+              <li><Link href="/courses">BA LLB / BBA LLB / LLM</Link></li>
             </ul>
           </div>
 
@@ -131,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({
               <MapPin size={18} color="var(--orange-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
                 <span style={{ fontWeight: '600', color: '#ffffff', display: 'block' }}>Central Headquarters</span>
-                <span style={{ fontSize: '0.875rem' }}>LDA Colony Ashiyana, Lucknow, Uttar Pradesh, India - 226012</span>
+                <span style={{ fontSize: '0.875rem' }}>Ashiyana, Lucknow, 226012</span>
               </div>
             </div>
 

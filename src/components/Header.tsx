@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
               <LinkedinIcon size={15} />
             </a>
             <a
-              href="https://www.facebook.com/share/1cZdF1qCxg/?mibextid=wwXIfr"
+              href="https://www.facebook.com/share/1FHi6x1Tvs/?mibextid=wwXIfr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -80,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
               <FacebookIcon size={15} />
             </a>
             <a
-              href="https://www.instagram.com/ace_my_campus?dlrf=MmpzaW43cHM1OXM5"
+              href="https://www.instagram.com/acemycampus"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -200,8 +200,8 @@ export const Header: React.FC<HeaderProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', paddingTop: '6px', borderTop: '1px solid #E2E8F0' }}>
             <span style={{ fontSize: '0.78rem', color: '#64748B' }}>Follow Us:</span>
             <a href="https://www.linkedin.com/company/acemycampus-edu/" target="_blank" rel="noopener noreferrer" style={{ color: '#475569' }}><LinkedinIcon size={16} /></a>
-            <a href="https://www.facebook.com/share/1cZdF1qCxg/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style={{ color: '#475569' }}><FacebookIcon size={16} /></a>
-            <a href="https://www.instagram.com/ace_my_campus?dlrf=MmpzaW43cHM1OXM5" target="_blank" rel="noopener noreferrer" style={{ color: '#475569' }}><InstagramIcon size={16} /></a>
+            <a href="https://www.facebook.com/share/1FHi6x1Tvs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style={{ color: '#475569' }}><FacebookIcon size={16} /></a>
+            <a href="https://www.instagram.com/acemycampus" target="_blank" rel="noopener noreferrer" style={{ color: '#475569' }}><InstagramIcon size={16} /></a>
           </div>
         </div>
 

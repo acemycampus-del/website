@@ -38,7 +38,7 @@ export const CollegeDirectory: React.FC<CollegeDirectoryProps> = ({
     'Jaipur'
   ];
 
-  const filteredColleges = COLLEGES.filter((col) => {
+  const filteredColleges = [...COLLEGES].reverse().filter((col) => {
     const matchesStream = selectedStream === 'All Streams' || col.streams.some(s => s.toLowerCase().includes(selectedStream.toLowerCase()));
     const matchesCity = selectedCity === 'All Locations' || 
       col.city.toLowerCase().includes(selectedCity.toLowerCase()) || 

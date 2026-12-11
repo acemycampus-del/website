@@ -67,7 +67,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <LinkedinIcon size={16} />
               </a>
               <a
-                href="https://www.facebook.com/share/1cZdF1qCxg/?mibextid=wwXIfr"
+                href="https://www.facebook.com/share/1FHi6x1Tvs/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <FacebookIcon size={16} />
               </a>
               <a
-                href="https://www.instagram.com/ace_my_campus?dlrf=MmpzaW43cHM1OXM5"
+                href="https://www.instagram.com/acemycampus"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"

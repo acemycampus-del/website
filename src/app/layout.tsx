@@ -163,8 +163,8 @@ const jsonLdSchema = {
       },
       sameAs: [
         'https://www.linkedin.com/company/acemycampus-edu/',
-        'https://www.facebook.com/share/1cZdF1qCxg/?mibextid=wwXIfr',
-        'https://www.instagram.com/ace_my_campus',
+        'https://www.facebook.com/share/1FHi6x1Tvs/?mibextid=wwXIfr',
+        'https://www.instagram.com/acemycampus',
       ],
     },
     {

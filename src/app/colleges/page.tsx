@@ -63,7 +63,7 @@ export default function CollegesPage() {
     count: getCityCount(opt.id)
   }));
 
-  const filteredColleges = COLLEGES.filter((col) => {
+  const filteredColleges = [...COLLEGES].reverse().filter((col) => {
     const matchesStream = selectedStream === 'all' ||
       col.streams.some(s => s.toLowerCase().includes(selectedStream.toLowerCase()));
 
